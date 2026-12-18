@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EarnBuzz BD - Tasks</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:20px;
+ background:#071426;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+h2{color:#19e68c}
+.card{
+ background:#10243c;
+ padding:20px;
+ border-radius:15px;
+ margin:18px 0;
+ border:1px solid #203b58;
+}
+button{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:10px;
+ background:#19e68c;
+ color:#071426;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:12px;
+}
+.back{color:#19e68c;text-decoration:none}
+.note{color:#ffc857;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<a class="back" href="index.html">← Home</a>
+
+<h2>Daily Tasks</h2>
+<p>Complete tasks and earn rewards</p>
+
+<div class="card">
+<h3>🎁 Daily Bonus</h3>
+<p>প্রতিদিনের Bonus সংগ্রহ করুন।</p>
+<button onclick="demo()">Claim Bonus</button>
+</div>
+
+<div class="card">
+<h3>▶️ Watch Video Ad</h3>
+<p>ভিডিও বিজ্ঞাপন দেখে Reward পাওয়ার সুবিধা।</p>
+<button onclick="demo()">Watch Ad</button>
+</div>
+
+<div class="card">
+<h3>👥 Invite Friends</h3>
+<p>বন্ধুদের আমন্ত্রণ জানান।</p>
+<button onclick="location.href='referral.html'">Invite Now</button>
+</div>
+
+<div class="card">
+<p class="note">
+এগুলো এখন Demo। আসল Bonus, Ad Reward ও টাকা যোগ করার জন্য
+Backend এবং অনুমোদিত Ad Network সংযোগ করতে হবে।
+</p>
+</div>
+
+<script>
+function demo(){
+ alert("এই ফিচারটি এখনো চালু হয়নি। Backend ও Ad Network যুক্ত হলে কাজ করবে।");
+}
+</script>
+
+</body>
+</html>

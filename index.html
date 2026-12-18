@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EarnHub Dashboard</title><style>
+*{box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+margin:0;
+background:#edf5ef;
+color:#222;
+}
+header{
+background:#087c45;
+color:white;
+padding:20px;
+text-align:center;
+}
+header h1{margin:0}
+.container{
+padding:18px;
+max-width:500px;
+margin:auto;
+}
+.balance{
+background:linear-gradient(135deg,#087c45,#13a567);
+color:white;
+padding:25px;
+border-radius:18px;
+text-align:center;
+margin-bottom:20px;
+}
+.balance h2{font-size:30px;margin:10px}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+.card{
+background:white;
+padding:25px 10px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 2px 8px #ddd;
+cursor:pointer;
+}
+.card span{font-size:30px}
+.card h3{font-size:16px}
+button{
+background:#087c45;
+color:white;
+border:0;
+padding:13px;
+border-radius:9px;
+width:100%;
+font-size:16px;
+margin-top:10px;
+}
+.page{
+display:none;
+background:white;
+padding:20px;
+border-radius:15px;
+margin-top:15px;
+}
+#dashboard{display:block}
+input{
+width:100%;
+padding:13px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:8px;
+}
+#app{display:none}
+#authMessage{
+text-align:center;
+color:#b00020;
+}
+footer{
+text-align:center;
+padding:20px;
+color:#666;
+font-size:13px;
+}
+</style></head><body><div id="authScreen" class="container">
+<h1 style="text-align:center;color:#087c45">EarnHub</h1><div id="loginBox" class="page" style="display:block">
+<h3>Login Account</h3>
+<input id="loginEmail" type="email" placeholder="Email">
+<input id="loginPassword" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+<p style="text-align:center">
+No account? <a href="#" id="showRegister">Register</a>
+</p>
+</div><div id="registerBox" class="page">
+<h3>Create Account</h3>
+<input id="regName" placeholder="Your Name">
+<input id="regEmail" type="email" placeholder="Email">
+<input id="regPassword" type="password" placeholder="Password">
+<button id="registerBtn">Register</button>
+<p style="text-align:center">
+Already registered? <a href="#" id="showLogin">Login</a>
+</p>
+</div><p id="authMessage"></p>
+</div><div id="app"><header>
+<h1>EarnHub</h1>
+<p>Welcome to EarnHub</p>
+</header><div class="container"><div id="dashboard" class="page">
+<div class="balance">
+<p>Total Balance</p>
+<h2>৳ 0.00</h2>
+<p>Your Current Balance</p>
+</div><div class="grid"><div class="card" onclick="openPage('adsPage')">
+<span>🎬</span>
+<h3>Watch Ads</h3>
+</div><div class="card" onclick="openPage('withdrawPage')">
+<span>💳</span>
+<h3>Withdraw</h3>
+</div><div class="card" onclick="openPage('historyPage')">
+<span>📜</span>
+<h3>History</h3>
+</div><div class="card" onclick="openPage('profilePage')">
+<span>👤</span>
+<h3>Profile</h3>
+</div></div>
+</div><div id="adsPage" class="page">
+<h2>🎬 Watch Ads</h2>
+<p>এখানে ভবিষ্যতে বিজ্ঞাপন দেখানোর ব্যবস্থা যুক্ত করা হবে।</p>
+<p>এখনো কোনো বিজ্ঞাপন বা পুরস্কার চালু নেই।</p>
+<button onclick="openPage('dashboard')">Back Home</button>
+</div><div id="withdrawPage" class="page">
+<h2>💳 Withdraw</h2>
+<p>Withdrawal system এখনো তৈরি হয়নি।</p>
+<p>bKash ও Nagad withdrawal পরে যুক্ত করা হবে।</p>
+<button onclick="openPage('dashboard')">Back Home</button>
+</div><div id="historyPage" class="page">
+<h2>📜 Transaction History</h2>
+<p>এখনো কোনো Transaction নেই।</p>
+<button onclick="openPage('dashboard')">Back Home</button>
+</div><div id="profilePage" class="page">
+<h2>👤 My Profile</h2>
+<p id="userName"></p>
+<p id="userEmail"></p>
+<button id="logoutBtn">Logout</button>
+<button onclick="openPage('dashboard')">Back Home</button>
+</div></div><footer>EarnHub © 2026</footer>
+</div><script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+updateProfile,
+onAuthStateChanged,
+signOut
+}
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyAJQ4_70LwAnIV8ueK3X7pV5DBbP89m0wc",
+authDomain: "earnhub-523eb.firebaseapp.com",
+databaseURL: "https://earnhub-523eb-default-rtdb.firebaseio.com",
+projectId: "earnhub-523eb",
+storageBucket: "earnhub-523eb.firebasestorage.app",
+messagingSenderId: "177916654355",
+appId: "1:177916654355:web:e9fd79bbe80fe5c393a0e6",
+measurementId: "G-GWZGMLJ20N"
+};
+
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+
+const authMessage = document.getElementById("authMessage");
+
+document.getElementById("showRegister").onclick = (e)=>{
+e.preventDefault();
+document.getElementById("loginBox").style.display="none";
+document.getElementById("registerBox").style.display="block";
+authMessage.innerText="";
+};
+
+document.getElementById("showLogin").onclick = (e)=>{
+e.preventDefault();
+document.getElementById("registerBox").style.display="none";
+document.getElementById("loginBox").style.display="block";
+authMessage.innerText="";
+};
+
+document.getElementById("registerBtn").onclick = async ()=>{
+const name=document.getElementById("regName").value.trim();
+const email=document.getElementById("regEmail").value.trim();
+const password=document.getElementById("regPassword").value;
+
+if(!name || !email || !password){
+authMessage.innerText="Please fill all fields";
+return;
+}
+
+try{
+const result=await createUserWithEmailAndPassword(auth,email,password);
+await updateProfile(result.user,{displayName:name});
+authMessage.innerText="Registration successful!";
+}catch(error){
+authMessage.innerText=error.message;
+}
+};
+
+document.getElementById("loginBtn").onclick = async ()=>{
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+
+if(!email || !password){
+authMessage.innerText="Enter email and password";
+return;
+}
+
+try{
+await signInWithEmailAndPassword(auth,email,password);
+}catch(error){
+authMessage.innerText=error.message;
+}
+};
+
+onAuthStateChanged(auth,(user)=>{
+if(user){
+document.getElementById("authScreen").style.display="none";
+document.getElementById("app").style.display="block";
+document.getElementById("userName").innerText=
+"Name: "+(user.displayName || "User");
+document.getElementById("userEmail").innerText=
+"Email: "+user.email;
+openPage("dashboard");
+}else{
+document.getElementById("authScreen").style.display="block";
+document.getElementById("app").style.display="none";
+}
+});
+
+document.getElementById("logoutBtn").onclick=async()=>{
+await signOut(auth);
+};
+
+window.openPage=function(pageId){
+document.querySelectorAll("#app .page").forEach(page=>{
+page.style.display="none";
+});
+document.getElementById(pageId).style.display="block";
+};
+
+</script></body>
+</html>

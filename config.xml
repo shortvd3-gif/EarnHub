@@ -1,19 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
-<widget id="com.earnhub.app"
-        version="1.0.0"
-        xmlns="http://www.w3.org/ns/widgets">
+<?xml version="1.0" encoding="utf-8"?><widget id="com.earnhub.app"
+version="1.0.0"
+xmlns="http://www.w3.org/ns/widgets">
 
-    <name>EarnHub</name>
+<name>EarnHub</name>
+<description>EarnHub Android App</description>
+<content src="index.html" />
 
-    <description>EarnHub Android App</description>
+<access origin="*" />
+<allow-intent href="http://*/*" />
+<allow-intent href="https://*/*" />
 
-    <content src="index.html" />
-
-    <access origin="*" />
-
-    <allow-intent href="http://*/*" />
-    <allow-intent href="https://*/*" />
-
+<platform name="android">
     <preference name="AndroidXEnabled" value="true" />
+    <preference name="GradlePluginKotlinEnabled" value="true" />
+</platform>
 
 </widget>

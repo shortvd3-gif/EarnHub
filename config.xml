@@ -1,18 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?><widget id="com.earnhub.app"
-version="1.0.0"
-xmlns="http://www.w3.org/ns/widgets">
-
-<name>EarnHub</name>
-<description>EarnHub Android App</description>
-<content src="index.html" />
-
-<access origin="*" />
-<allow-intent href="http://*/*" />
-<allow-intent href="https://*/*" />
-
-<platform name="android">
-    <preference name="AndroidXEnabled" value="true" />
-    <preference name="GradlePluginKotlinEnabled" value="true" />
-</platform>
-
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="bd.earnbuzz.app" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+  <name>EarnBuzz BD</name><description>EarnBuzz BD rewards app</description>
+  <content src="index.html" /><access origin="*" />
+  <preference name="Orientation" value="portrait" />
+  <preference name="AndroidXEnabled" value="true" />
 </widget>

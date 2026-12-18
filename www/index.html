@@ -3,331 +3,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
 <title>EarnBuzz BD</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#071426;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:20px;
+ padding-bottom:90px;
 }
-
-body {
-    background: #0b1220;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
-
-.app {
-    max-width: 480px;
-    margin: auto;
-    padding: 20px 16px 100px;
+h2{color:#19e68c}
+.balance{
+ background:linear-gradient(135deg,#087e58,#19e68c);
+ color:#061a17;
+ padding:25px;
+ border-radius:18px;
+ margin-top:20px;
 }
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 28px;
+.balance h1{font-size:32px}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:20px;
 }
-
-.logo {
-    font-size: 25px;
-    font-weight: 800;
+.card{
+ background:#10243c;
+ padding:20px 12px;
+ border-radius:14px;
+ text-align:center;
+ border:1px solid #203b58;
 }
-
-.logo span {
-    color: #20d69a;
+.card a{
+ color:white;
+ text-decoration:none;
+ display:block;
 }
-
-.profile {
-    width: 45px;
-    height: 45px;
-    background: #1b2a40;
-    border-radius: 15px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 22px;
+.icon{font-size:28px}
+.card p{margin-bottom:0;color:#19e68c}
+.bottom{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:#10243c;
+ display:flex;
+ justify-content:space-around;
+ padding:15px 5px;
 }
-
-.welcome {
-    color: #a0aec0;
-    font-size: 14px;
+.bottom a{
+ color:white;
+ text-decoration:none;
+ font-size:12px;
+ text-align:center;
 }
-
-.heading {
-    font-size: 25px;
-    font-weight: bold;
-    margin-top: 7px;
-}
-
-.balance-card {
-    margin-top: 24px;
-    padding: 25px;
-    border-radius: 23px;
-    background: linear-gradient(135deg,#087f68,#12649a,#344b9a);
-    box-shadow: 0 12px 35px #0005;
-}
-
-.balance-card p {
-    color: #d5fff1;
-    font-size: 14px;
-}
-
-.balance {
-    font-size: 36px;
-    font-weight: 800;
-    margin: 12px 0;
-}
-
-.wallet-text {
-    font-size: 12px !important;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 13px;
-    margin-top: 18px;
-}
-
-.stat-card {
-    background: #152238;
-    border: 1px solid #263650;
-    border-radius: 18px;
-    padding: 18px;
-}
-
-.stat-icon {
-    font-size: 23px;
-}
-
-.stat-card h2 {
-    font-size: 22px;
-    margin: 12px 0 5px;
-    color: #20d69a;
-}
-
-.stat-card p {
-    font-size: 12px;
-    color: #a0aec0;
-}
-
-.section-title {
-    font-size: 19px;
-    margin: 28px 0 15px;
-}
-
-.task-card {
-    background: #152238;
-    border: 1px solid #263650;
-    padding: 18px;
-    border-radius: 18px;
-    margin-bottom: 13px;
-}
-
-.task-top {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.task-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 15px;
-    background: #203653;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 23px;
-}
-
-.task-info {
-    flex: 1;
-}
-
-.task-info h3 {
-    font-size: 15px;
-    margin-bottom: 5px;
-}
-
-.task-info p {
-    font-size: 12px;
-    color: #9aabc2;
-}
-
-.task-btn {
-    width: 100%;
-    padding: 13px;
-    margin-top: 17px;
-    background: #20d69a;
-    color: #06251c;
-    border: none;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.task-btn:active {
-    transform: scale(.98);
-}
-
-.notice {
-    background: #17243a;
-    border: 1px solid #293b57;
-    padding: 16px;
-    border-radius: 16px;
-    margin-top: 20px;
-    color: #a0aec0;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.notice strong {
-    color: #f5d77a;
-}
-
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 480px;
-    background: #111d30;
-    border-top: 1px solid #263650;
-    display: flex;
-    justify-content: space-around;
-    padding: 13px 5px;
-}
-
-.nav-item {
-    color: #8c9bb1;
-    text-align: center;
-    font-size: 11px;
-    text-decoration: none;
-}
-
-.nav-item span {
-    display: block;
-    font-size: 21px;
-    margin-bottom: 5px;
-}
-
-.nav-item.active {
-    color: #20d69a;
+.note{
+ color:#ffc857;
+ font-size:12px;
+ line-height:1.6;
+ margin-top:25px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="app">
-
 <header>
-    <div class="logo">EarnBuzz <span>BD</span></div>
-    <div class="profile">👤</div>
+ <h2>EarnBuzz BD</h2>
+ <a href="profile.html" style="color:white;text-decoration:none">👤 Profile</a>
 </header>
 
-<p class="welcome">স্বাগতম!</p>
-<h1 class="heading">আপনার ড্যাশবোর্ড 🚀</h1>
-
-<div class="balance-card">
-    <p>আপনার মোট ব্যালেন্স</p>
-    <div class="balance">৳ 0.00</div>
-    <p class="wallet-text">EarnBuzz BD Wallet</p>
+<div class="balance">
+ <p>My Balance</p>
+ <h1>৳0.00</h1>
+ <p>Available Balance</p>
 </div>
 
-<div class="stats">
+<h3>Dashboard</h3>
 
-    <div class="stat-card">
-        <div class="stat-icon">🎬</div>
-        <h2>0</h2>
-        <p>দেখা বিজ্ঞাপন</p>
-    </div>
+<div class="grid">
 
-    <div class="stat-card">
-        <div class="stat-icon">💰</div>
-        <h2>৳ 0.00</h2>
-        <p>আজকের আয়</p>
-    </div>
+ <div class="card">
+  <a href="tasks.html">
+   <div class="icon">▶️</div>
+   <h3>Watch Ads</h3>
+   <p>Watch Video</p>
+  </a>
+ </div>
 
-</div>
+ <div class="card">
+  <a href="wallet.html">
+   <div class="icon">💰</div>
+   <h3>My Wallet</h3>
+   <p>Withdraw</p>
+  </a>
+ </div>
 
-<h2 class="section-title">আয় করার উপায়</h2>
+ <div class="card">
+  <a href="referral.html">
+   <div class="icon">👥</div>
+   <h3>Refer Friends</h3>
+   <p>Invite Now</p>
+  </a>
+ </div>
 
-<div class="task-card">
-    <div class="task-top">
-        <div class="task-icon">▶️</div>
-        <div class="task-info">
-            <h3>ভিডিও বিজ্ঞাপন</h3>
-            <p>ভিডিও বিজ্ঞাপন দেখে পুরস্কার অর্জন করুন</p>
-        </div>
-    </div>
-    <button class="task-btn" onclick="showMessage()">
-        বিজ্ঞাপন দেখুন
-    </button>
-</div>
+ <div class="card">
+  <a href="login.html">
+   <div class="icon">🔐</div>
+   <h3>Login</h3>
+   <p>Account</p>
+  </a>
+ </div>
 
-<div class="task-card">
-    <div class="task-top">
-        <div class="task-icon">🎁</div>
-        <div class="task-info">
-            <h3>দৈনিক বোনাস</h3>
-            <p>প্রতিদিনের বোনাস সুবিধা</p>
-        </div>
-    </div>
-    <button class="task-btn" onclick="showMessage()">
-        বোনাস সংগ্রহ করুন
-    </button>
-</div>
+ <div class="card">
+  <a href="profile.html">
+   <div class="icon">👤</div>
+   <h3>My Profile</h3>
+   <p>View Profile</p>
+  </a>
+ </div>
 
-<div class="task-card">
-    <div class="task-top">
-        <div class="task-icon">👥</div>
-        <div class="task-info">
-            <h3>রেফারেল প্রোগ্রাম</h3>
-            <p>বন্ধুদের আমন্ত্রণ জানান</p>
-        </div>
-    </div>
-    <button class="task-btn" onclick="showMessage()">
-        বন্ধুদের আমন্ত্রণ
-    </button>
-</div>
-
-<div class="notice">
-    <strong>গুরুত্বপূর্ণ নোট:</strong>
-    এটি প্রাথমিক UI ডিজাইন। আসল বিজ্ঞাপন, আয়,
-    রেফারেল ও টাকা উত্তোলনের সুবিধা এখনো চালু হয়নি।
-    এগুলোর জন্য নিরাপদ সার্ভার এবং অনুমোদিত
-    বিজ্ঞাপন নেটওয়ার্ক প্রয়োজন।
-</div>
+ <div class="card">
+  <a href="admin.html">
+   <div class="icon">⚙️</div>
+   <h3>Admin Panel</h3>
+   <p>Demo Only</p>
+  </a>
+ </div>
 
 </div>
 
-<nav class="bottom-nav">
-    <a class="nav-item active" href="#">
-        <span>⌂</span>হোম
-    </a>
-    <a class="nav-item" href="#tasks" onclick="showMessage()">
-        <span>▶</span>আয়
-    </a>
-    <a class="nav-item" href="#wallet" onclick="showMessage()">
-        <span>▣</span>ওয়ালেট
-    </a>
-    <a class="nav-item" href="#profile" onclick="showMessage()">
-        <span>♙</span>প্রোফাইল
-    </a>
-</nav>
+<p class="note">
+নোট: এটি বর্তমানে Demo App। আসল টাকা আয়, বিজ্ঞাপন দেখা,
+ব্যালেন্স এবং টাকা উত্তোলনের ব্যবস্থা এখনো চালু হয়নি।
+</p>
 
-<script>
-function showMessage() {
-    alert("এই সুবিধাটি পরবর্তী ধাপে চালু করা হবে।");
-}
-</script>
+<div class="bottom">
+ <a href="index.html">🏠<br>Home</a>
+ <a href="tasks.html">▶️<br>Tasks</a>
+ <a href="wallet.html">💰<br>Wallet</a>
+ <a href="referral.html">👥<br>Refer</a>
+ <a href="profile.html">👤<br>Profile</a>
+</div>
 
 </body>
-  </html>
+</html>

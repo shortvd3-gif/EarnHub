@@ -2,132 +2,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EarnHub Dashboard</title><style>
+<title>EarnHub</title><style>
 *{box-sizing:border-box}
-body{
-font-family:Arial,sans-serif;
-margin:0;
-background:#edf5ef;
-color:#222;
-}
-header{
-background:#087c45;
-color:white;
-padding:20px;
-text-align:center;
-}
-header h1{margin:0}
-.container{
-padding:18px;
-max-width:500px;
-margin:auto;
-}
-.balance{
-background:linear-gradient(135deg,#087c45,#13a567);
-color:white;
-padding:25px;
-border-radius:18px;
-text-align:center;
-margin-bottom:20px;
-}
+body{font-family:Arial,sans-serif;margin:0;background:#edf5ef;color:#222}
+header{background:#087c45;color:white;padding:20px;text-align:center}
+.container{padding:18px;max-width:500px;margin:auto}
+.balance{background:linear-gradient(135deg,#087c45,#13a567);color:white;padding:25px;border-radius:18px;text-align:center;margin-bottom:20px}
 .balance h2{font-size:30px;margin:10px}
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:15px;
-}
-.card{
-background:white;
-padding:25px 10px;
-border-radius:15px;
-text-align:center;
-box-shadow:0 2px 8px #ddd;
-cursor:pointer;
-}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{background:white;padding:25px 10px;border-radius:15px;text-align:center;box-shadow:0 2px 8px #ddd;cursor:pointer}
 .card span{font-size:30px}
 .card h3{font-size:16px}
-button{
-background:#087c45;
-color:white;
-border:0;
-padding:13px;
-border-radius:9px;
-width:100%;
-font-size:16px;
-margin-top:10px;
-}
-.page{
-display:none;
-background:white;
-padding:20px;
-border-radius:15px;
-margin-top:15px;
-}
+button{background:#087c45;color:white;border:0;padding:13px;border-radius:9px;width:100%;font-size:16px;margin-top:10px}
+button:disabled{opacity:.5}
+.page{display:none;background:white;padding:20px;border-radius:15px;margin-top:15px}
 #dashboard{display:block}
-input{
-width:100%;
-padding:13px;
-margin:10px 0;
-border:1px solid #ccc;
-border-radius:8px;
-}
+input{width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:8px}
 #app{display:none}
-#authMessage{
-text-align:center;
-color:#b00020;
-}
-footer{
-text-align:center;
-padding:20px;
-color:#666;
-font-size:13px;
-}
+#authMessage{text-align:center;color:#b00020}
+footer{text-align:center;padding:20px;color:#666;font-size:13px}
 </style></head><body><div id="authScreen" class="container">
 <h1 style="text-align:center;color:#087c45">EarnHub</h1><div id="loginBox" class="page" style="display:block">
 <h3>Login Account</h3>
 <input id="loginEmail" type="email" placeholder="Email">
 <input id="loginPassword" type="password" placeholder="Password">
 <button id="loginBtn">Login</button>
-<p style="text-align:center">
-No account? <a href="#" id="showRegister">Register</a>
-</p>
+<p style="text-align:center">No account? <a href="#" id="showRegister">Register</a></p>
 </div><div id="registerBox" class="page">
 <h3>Create Account</h3>
 <input id="regName" placeholder="Your Name">
 <input id="regEmail" type="email" placeholder="Email">
 <input id="regPassword" type="password" placeholder="Password">
 <button id="registerBtn">Register</button>
-<p style="text-align:center">
-Already registered? <a href="#" id="showLogin">Login</a>
-</p>
+<p style="text-align:center">Already registered? <a href="#" id="showLogin">Login</a></p>
 </div><p id="authMessage"></p>
 </div><div id="app"><header>
 <h1>EarnHub</h1>
 <p>Welcome to EarnHub</p>
-</header><div class="container"><div id="dashboard" class="page"><div class="balance">
+</header><div class="container"><div id="dashboard" class="page">
+<div class="balance">
 <p>Total Balance</p>
 <h2>৳ 0.00</h2>
 <p>Your Current Balance</p>
-</div><div class="grid"><div class="card" onclick="openPage('adsPage')">
-<span>🎬</span>
-<h3>Watch Ads</h3>
-</div><div class="card" onclick="openPage('withdrawPage')">
-<span>💳</span>
-<h3>Withdraw</h3>
-</div><div class="card" onclick="openPage('historyPage')">
-<span>📜</span>
-<h3>History</h3>
-</div><div class="card" onclick="openPage('profilePage')">
-<span>👤</span>
-<h3>Profile</h3>
-</div></div>
+</div><div class="grid">
+<div class="card" onclick="openPage('adsPage')">
+<span>🎬</span><h3>Watch Ads</h3>
+</div>
+<div class="card" onclick="openPage('withdrawPage')">
+<span>💳</span><h3>Withdraw</h3>
+</div>
+<div class="card" onclick="openPage('historyPage')">
+<span>📜</span><h3>History</h3>
+</div>
+<div class="card" onclick="openPage('profilePage')">
+<span>👤</span><h3>Profile</h3>
+</div>
+</div>
 </div><div id="adsPage" class="page">
-<h2>🎬 Watch Ads</h2><p>Watch a rewarded test advertisement.</p><button id="watchAdBtn">Watch Test Ad</button>
-
-<p id="adStatus" style="text-align:center">
-Advertisement is initializing...
-</p><button onclick="openPage('dashboard')">Back Home</button>
-
+<h2>🎬 Watch Ads</h2>
+<p>Watch a test advertisement.</p>
+<button id="watchAdBtn" disabled>Loading AdMob...</button>
+<p id="adStatus" style="text-align:center;overflow-wrap:anywhere">
+Waiting for AdMob...
+</p>
+<button onclick="openPage('dashboard')">Back Home</button>
 </div><div id="withdrawPage" class="page">
 <h2>💳 Withdraw</h2>
 <p>Withdrawal system এখনো তৈরি হয়নি।</p>
@@ -169,8 +107,8 @@ appId: "1:177916654355:web:e9fd79bbe80fe5c393a0e6",
 measurementId: "G-GWZGMLJ20N"
 };
 
-const appFirebase = initializeApp(firebaseConfig);
-const auth = getAuth(appFirebase);
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
 
 const authMessage = document.getElementById("authMessage");
 
@@ -223,19 +161,20 @@ authMessage.innerText=error.message;
 }
 };
 
+window.openPage=function(pageId){
+document.querySelectorAll("#app .page").forEach(page=>{
+page.style.display="none";
+});
+document.getElementById(pageId).style.display="block";
+};
+
 onAuthStateChanged(auth,(user)=>{
 if(user){
 document.getElementById("authScreen").style.display="none";
 document.getElementById("app").style.display="block";
-
-document.getElementById("userName").innerText=
-"Name: "+(user.displayName || "User");
-
-document.getElementById("userEmail").innerText=
-"Email: "+user.email;
-
+document.getElementById("userName").innerText="Name: "+(user.displayName || "User");
+document.getElementById("userEmail").innerText="Email: "+user.email;
 openPage("dashboard");
-
 }else{
 document.getElementById("authScreen").style.display="block";
 document.getElementById("app").style.display="none";
@@ -246,78 +185,96 @@ document.getElementById("logoutBtn").onclick=async()=>{
 await signOut(auth);
 };
 
-window.openPage=function(pageId){
-document.querySelectorAll("#app .page").forEach(page=>{
-page.style.display="none";
-});
-document.getElementById(pageId).style.display="block";
-};
-
-// AdMob Rewarded Test Ad
+// ADMOB INITIALIZATION
 
 let admobReady = false;
+let rewardedAd = null;
+
+const adStatus = document.getElementById("adStatus");
+const watchButton = document.getElementById("watchAdBtn");
 
 document.addEventListener("deviceready", async ()=>{
 
 try{
-await admob.start();
+
+if(!window.admob){
+throw new Error("AdMob plugin not found");
+}
+
+await window.admob.start();
+
 admobReady = true;
 
-document.getElementById("adStatus").innerText =
-"AdMob is ready. You can watch a test ad.";
+watchButton.disabled = false;
+watchButton.innerText = "Watch Test Ad";
+
+adStatus.innerText = "AdMob initialized successfully.";
 
 }catch(error){
 
-document.getElementById("adStatus").innerText =
-"AdMob initialization failed.";
+adStatus.innerText = "Initialization Error: " + (error.message || error);
 
-console.error(error);
+console.error("AdMob initialization:",error);
 
 }
 
 },false);
 
-document.getElementById("watchAdBtn").onclick = async ()=>{
+// REWARDED TEST AD
 
-const status = document.getElementById("adStatus");
-const button = document.getElementById("watchAdBtn");
+watchButton.onclick = async ()=>{
 
 if(!admobReady){
-status.innerText =
-"AdMob is not ready. Please try again later.";
+adStatus.innerText = "AdMob is not ready.";
 return;
 }
 
 try{
 
-button.disabled = true;
-status.innerText = "Loading advertisement...";
+watchButton.disabled = true;
+adStatus.innerText = "Loading test advertisement...";
 
-const rewarded = new admob.RewardedAd({
+if(!rewardedAd){
+
+rewardedAd = new window.admob.RewardedAd({
 adUnitId: "ca-app-pub-3940256099942544/5224354917"
 });
 
-rewarded.on("reward",()=>{
-status.innerText =
-"Test advertisement reward completed.";
+rewardedAd.on("load",()=>{
+adStatus.innerText = "Advertisement loaded.";
 });
 
-await rewarded.load();
+rewardedAd.on("reward",()=>{
+adStatus.innerText = "Test advertisement completed.";
+});
 
-status.innerText = "Advertisement is ready.";
+rewardedAd.on("dismiss",()=>{
+adStatus.innerText = "Advertisement closed.";
+});
 
-await rewarded.show();
+rewardedAd.on("loadfail",(event)=>{
+adStatus.innerText = "Load Error: " + JSON.stringify(event);
+});
+
+rewardedAd.on("showfail",(event)=>{
+adStatus.innerText = "Show Error: " + JSON.stringify(event);
+});
+
+}
+
+await rewardedAd.load();
+
+await rewardedAd.show();
 
 }catch(error){
 
-status.innerText =
-"Advertisement could not be shown. Please try again.";
+adStatus.innerText = "Ad Error: " + (error.message || error);
 
-console.error(error);
+console.error("Rewarded ad error:",error);
 
 }finally{
 
-button.disabled = false;
+watchButton.disabled = false;
 
 }
 

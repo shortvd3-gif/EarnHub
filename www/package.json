@@ -1,9 +1,0 @@
-{
-  "name": "earnbuzz-bd",
-  "version": "1.0.0",
-  "description": "EarnBuzz BD Android App",
-  "private": true,
-  "devDependencies": {
-    "cordova": "^13.0.0"
-  }
-}

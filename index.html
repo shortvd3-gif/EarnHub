@@ -104,8 +104,7 @@ Already registered? <a href="#" id="showLogin">Login</a>
 </div><div id="app"><header>
 <h1>EarnHub</h1>
 <p>Welcome to EarnHub</p>
-</header><div class="container"><div id="dashboard" class="page">
-<div class="balance">
+</header><div class="container"><div id="dashboard" class="page"><div class="balance">
 <p>Total Balance</p>
 <h2>৳ 0.00</h2>
 <p>Your Current Balance</p>
@@ -123,14 +122,15 @@ Already registered? <a href="#" id="showLogin">Login</a>
 <h3>Profile</h3>
 </div></div>
 </div><div id="adsPage" class="page">
-<h2>🎬 Watch Ads</h2>
-<p>এখানে ভবিষ্যতে বিজ্ঞাপন দেখানোর ব্যবস্থা যুক্ত করা হবে।</p>
-<p>এখনো কোনো বিজ্ঞাপন বা পুরস্কার চালু নেই।</p>
-<button onclick="openPage('dashboard')">Back Home</button>
+<h2>🎬 Watch Ads</h2><p>Watch a rewarded test advertisement.</p><button id="watchAdBtn">Watch Test Ad</button>
+
+<p id="adStatus" style="text-align:center">
+Advertisement is initializing...
+</p><button onclick="openPage('dashboard')">Back Home</button>
+
 </div><div id="withdrawPage" class="page">
 <h2>💳 Withdraw</h2>
 <p>Withdrawal system এখনো তৈরি হয়নি।</p>
-<p>bKash ও Nagad withdrawal পরে যুক্ত করা হবে।</p>
 <button onclick="openPage('dashboard')">Back Home</button>
 </div><div id="historyPage" class="page">
 <h2>📜 Transaction History</h2>
@@ -143,7 +143,7 @@ Already registered? <a href="#" id="showLogin">Login</a>
 <button id="logoutBtn">Logout</button>
 <button onclick="openPage('dashboard')">Back Home</button>
 </div></div><footer>EarnHub © 2026</footer>
-</div><script type="module">
+</div><script src="cordova.js"></script><script type="module">
 
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
@@ -227,11 +227,15 @@ onAuthStateChanged(auth,(user)=>{
 if(user){
 document.getElementById("authScreen").style.display="none";
 document.getElementById("app").style.display="block";
+
 document.getElementById("userName").innerText=
 "Name: "+(user.displayName || "User");
+
 document.getElementById("userEmail").innerText=
 "Email: "+user.email;
+
 openPage("dashboard");
+
 }else{
 document.getElementById("authScreen").style.display="block";
 document.getElementById("app").style.display="none";
@@ -247,6 +251,76 @@ document.querySelectorAll("#app .page").forEach(page=>{
 page.style.display="none";
 });
 document.getElementById(pageId).style.display="block";
+};
+
+// AdMob Rewarded Test Ad
+
+let admobReady = false;
+
+document.addEventListener("deviceready", async ()=>{
+
+try{
+await admob.start();
+admobReady = true;
+
+document.getElementById("adStatus").innerText =
+"AdMob is ready. You can watch a test ad.";
+
+}catch(error){
+
+document.getElementById("adStatus").innerText =
+"AdMob initialization failed.";
+
+console.error(error);
+
+}
+
+},false);
+
+document.getElementById("watchAdBtn").onclick = async ()=>{
+
+const status = document.getElementById("adStatus");
+const button = document.getElementById("watchAdBtn");
+
+if(!admobReady){
+status.innerText =
+"AdMob is not ready. Please try again later.";
+return;
+}
+
+try{
+
+button.disabled = true;
+status.innerText = "Loading advertisement...";
+
+const rewarded = new admob.RewardedAd({
+adUnitId: "ca-app-pub-3940256099942544/5224354917"
+});
+
+rewarded.on("reward",()=>{
+status.innerText =
+"Test advertisement reward completed.";
+});
+
+await rewarded.load();
+
+status.innerText = "Advertisement is ready.";
+
+await rewarded.show();
+
+}catch(error){
+
+status.innerText =
+"Advertisement could not be shown. Please try again.";
+
+console.error(error);
+
+}finally{
+
+button.disabled = false;
+
+}
+
 };
 
 </script></body>

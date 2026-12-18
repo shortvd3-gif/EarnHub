@@ -28,12 +28,13 @@ jobs:
       - name: Install Cordova
         run: npm install -g cordova
 
-      - name: Create Android App
+      - name: Create Cordova App
         run: |
           cordova create app com.earnhub.app EarnHub
           cp index.html app/www/index.html
-          cp config.xml app/config.xml
           cd app
+          npm install admob-plus-cordova
+          cordova plugin add admob-plus-cordova
           cordova platform add android
           cordova build android --debug
 
